@@ -1,4 +1,1 @@
-- Added the Subinterface.
-- Process programmer now shows the contents of a recipe disc.
-- Fronts of blocks now have unique textures.
-- Fix bug where bEMI didn't render in the process programmer.
+- Fixed out of bounds crash.
