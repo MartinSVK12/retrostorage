@@ -149,6 +149,7 @@ public class TileEntityFluidImporter extends TileEntityNetworkDevice implements 
             for (TileEntity tile : connectedTiles.values()) {
                 if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
                     IFluidInventory inv = (IFluidInventory) tile;
+					if(slot >= inv.getFluidInventorySize()) continue;
                     if(slot == -1){
                         here:
                         for (int i = 0; i < inv.getFluidInventorySize(); i++) {

@@ -165,6 +165,7 @@ public class TileEntityExporter extends TileEntityNetworkDevice
             for (TileEntity tile : connectedTiles.values()) {
                 if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
                     InventoryWrapper wrapper = new InventoryWrapper((Container) tile);
+					if(slot >= wrapper.connected.getContainerSize()) continue;
                     if(slot == -1){
                         Arrays.stream(contents).filter(Objects::nonNull).forEach((S)->{
                             Optional<ItemStack> stack = Optional.ofNullable(controller.removeItemFromNetwork(S.itemID, S.getMetadata(), null, Math.min(S.stackSize,S.getMaxStackSize(wrapper.connected))));

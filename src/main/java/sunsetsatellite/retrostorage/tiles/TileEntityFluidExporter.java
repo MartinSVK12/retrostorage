@@ -151,6 +151,7 @@ public class TileEntityFluidExporter extends TileEntityNetworkDevice implements 
             for (TileEntity tile : connectedTiles.values()) {
                 if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
                     FluidInventoryWrapper wrapper = new FluidInventoryWrapper((IFluidInventory) tile);
+					if(slot >= wrapper.connected.getFluidInventorySize()) continue;
                     if(slot == -1){
                         Arrays.stream(filter.fluidContents).filter(Objects::nonNull).forEach((S)->{
                             Optional<FluidStack> stack = Optional.ofNullable(controller.removeFluidFromNetwork(S.fluid.getFirstId(), transferSpeed));

@@ -170,6 +170,7 @@ public class TileEntityImporter extends TileEntityNetworkDevice
             for (TileEntity tile : connectedTiles.values()) {
                 if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
                     Container inv = (Container) tile;
+					if(slot >= inv.getContainerSize()) continue;
                     if(slot == -1){
                         here:
                         for (int i = 0; i < inv.getContainerSize(); i++) {
