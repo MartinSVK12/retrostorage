@@ -88,9 +88,9 @@ public class FluidTerminalScreenHandler extends ScreenHandler {
                     Block block = ((BlockItem) stack.getItem()).getBlock();
                     if (block == null) return;
                     if (heldItemStack.getItem() instanceof FluidBucket bucket) {
-                        if (bucket.getFluid() == null && stack.count >= 1000) {
+                        if (bucket.getFluid(heldItemStack) == null && stack.count >= 1000) {
                             FluidStack fluid = con.removeFluidFromNetwork(block.id, 1000);
-                            Item fullBucketItem = bucket.getFullBucketItem(fluid.fluid);
+                            Item fullBucketItem = bucket.getFullBucketItem(fluid.fluid, heldItemStack);
                             playerInv.setCursorStack(new ItemStack(fullBucketItem));
                             if (Catalyst.serverEnv()) {
                                 ServerPlayerEntity player = (ServerPlayerEntity) playerInv.player;
@@ -120,12 +120,12 @@ public class FluidTerminalScreenHandler extends ScreenHandler {
                 ItemStack heldItemStack = playerInv.getCursorStack();
                 if (heldItemStack == null) return;
                 if (heldItemStack.getItem() instanceof FluidBucket bucket) {
-                    Fluid fluid = bucket.getFluid();
+                    Fluid fluid = bucket.getFluid(heldItemStack);
                     if (fluid == null) return;
                     if (con.getFluidCapacity() - con.getFluidAmount() >= 1000) {
                         Optional<FluidStack> fluidOptional = Optional.ofNullable(con.addFluidToNetwork(new FluidStack(fluid, 1000)));
                         if (fluidOptional.isEmpty()) {
-                            playerInv.setCursorStack(new ItemStack(bucket.getEmptyBucketItem()));
+                            playerInv.setCursorStack(new ItemStack(bucket.getEmptyBucketItem(heldItemStack)));
                         } else {
                             con.removeFluidFromNetwork(fluidOptional.get().fluid.getFlowingBlock().id, fluidOptional.get().amount);
                         }

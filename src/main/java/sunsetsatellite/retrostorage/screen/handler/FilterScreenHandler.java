@@ -38,8 +38,8 @@ public class FilterScreenHandler extends ScreenHandler implements FluidScreenHan
         }
         Item bucketItem = cursorStack.getItem();
         if (bucketItem instanceof FluidBucket bucket) {
-            if (bucket.getFluid() == null) return null;
-            slot.setStack(new FluidStack(bucket.getFluid()));
+            if (bucket.getFluid(cursorStack) == null) return null;
+            slot.setStack(new FluidStack(bucket.getFluid(cursorStack)));
         }
         return slot.getStack();
     }
