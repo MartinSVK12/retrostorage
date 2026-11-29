@@ -1,1 +1,1 @@
-- Fixed redstone emitter recipe.
+- Update to latest nyalib.
