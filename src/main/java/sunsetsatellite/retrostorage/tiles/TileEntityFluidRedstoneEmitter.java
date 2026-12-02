@@ -212,12 +212,7 @@ public class TileEntityFluidRedstoneEmitter extends TileEntityNetworkDevice impl
         ArrayList<Class<?>> list = new ArrayList<>();
         list.add(TileEntityAssembler.class);
         list.add(TileEntityAdvInterface.class);
-        HashMap<Direction, TileEntity> map = getConnectedTileEntity(list);
-        map.forEach((K, V) -> {
-            if (V != null) {
-                connectedTile = V;
-            }
-        });
+		connectedTile = getConnectedTileEntity(list);
         if (connectedTile != null && network != null && isActive) {
             if (connectedTile instanceof TileEntityAssembler) {
                 ItemStack stack = ((TileEntityAssembler) connectedTile).getItem(asmSlot);

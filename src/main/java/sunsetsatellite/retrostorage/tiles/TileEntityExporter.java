@@ -156,42 +156,40 @@ public class TileEntityExporter extends TileEntityNetworkDevice
         workTimer.tick();
         ArrayList<Class<?>> tiles = new ArrayList<>();
         tiles.add(Container.class);
-        connectedTiles = getConnectedTileEntity(tiles);
+        connectedTile = getConnectedTileEntity(tiles);
     }
 
     public void work() {
         INetworkController controller = getController();
         if(controller != null && enabled){
-            for (TileEntity tile : connectedTiles.values()) {
-                if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
-                    InventoryWrapper wrapper = new InventoryWrapper((Container) tile);
-					if(slot >= wrapper.connected.getContainerSize()) continue;
-                    if(slot == -1){
-                        Arrays.stream(contents).filter(Objects::nonNull).forEach((S)->{
-                            Optional<ItemStack> stack = Optional.ofNullable(controller.removeItemFromNetwork(S.itemID, S.getMetadata(), null, Math.min(S.stackSize,S.getMaxStackSize(wrapper.connected))));
-                            AtomicReference<Optional<ItemStack>> leftovers = new AtomicReference<>(Optional.empty());
-                            stack.ifPresent(S2 -> leftovers.set(Optional.ofNullable(wrapper.add(S2))));
-                            leftovers.get().ifPresent(controller::addItemToNetwork);
-                        });
-                    } else {
-                        ItemStack invStack = wrapper.get(slot);
-                        Arrays.stream(contents).filter(Objects::nonNull).findAny().ifPresent((S)->{
-                            if(!isStocking || (invStack == null || invStack.stackSize < S.stackSize)){
-                                Optional<ItemStack> stack;
-                                if(isStocking && invStack != null){
-                                    stack = Optional.ofNullable(controller.removeItemFromNetwork(S.itemID, S.getMetadata(), null, Math.min(S.stackSize - invStack.stackSize, S.getMaxStackSize(wrapper.connected))));
-                                } else {
-                                    stack = Optional.ofNullable(controller.removeItemFromNetwork(S.itemID, S.getMetadata(), null, Math.min(S.stackSize,S.getMaxStackSize(wrapper.connected))));
-                                }
-                                AtomicReference<Optional<ItemStack>> leftovers = new AtomicReference<>(Optional.empty());
-                                stack.ifPresent(S2 -> leftovers.set(Optional.ofNullable(wrapper.add(slot,S2))));
-                                leftovers.get().ifPresent(controller::addItemToNetwork);
-                            }
-                        });
-                    }
-                }
-
-            }
+			TileEntity tile = connectedTile;
+			if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
+				InventoryWrapper wrapper = new InventoryWrapper((Container) tile);
+				if(slot >= wrapper.connected.getContainerSize()) return;
+				if(slot == -1){
+					Arrays.stream(contents).filter(Objects::nonNull).forEach((S)->{
+						Optional<ItemStack> stack = Optional.ofNullable(controller.removeItemFromNetwork(S.itemID, S.getMetadata(), null, Math.min(S.stackSize,S.getMaxStackSize(wrapper.connected))));
+						AtomicReference<Optional<ItemStack>> leftovers = new AtomicReference<>(Optional.empty());
+						stack.ifPresent(S2 -> leftovers.set(Optional.ofNullable(wrapper.add(S2))));
+						leftovers.get().ifPresent(controller::addItemToNetwork);
+					});
+				} else {
+					ItemStack invStack = wrapper.get(slot);
+					Arrays.stream(contents).filter(Objects::nonNull).findAny().ifPresent((S)->{
+						if(!isStocking || (invStack == null || invStack.stackSize < S.stackSize)){
+							Optional<ItemStack> stack;
+							if(isStocking && invStack != null){
+								stack = Optional.ofNullable(controller.removeItemFromNetwork(S.itemID, S.getMetadata(), null, Math.min(S.stackSize - invStack.stackSize, S.getMaxStackSize(wrapper.connected))));
+							} else {
+								stack = Optional.ofNullable(controller.removeItemFromNetwork(S.itemID, S.getMetadata(), null, Math.min(S.stackSize,S.getMaxStackSize(wrapper.connected))));
+							}
+							AtomicReference<Optional<ItemStack>> leftovers = new AtomicReference<>(Optional.empty());
+							stack.ifPresent(S2 -> leftovers.set(Optional.ofNullable(wrapper.add(slot,S2))));
+							leftovers.get().ifPresent(controller::addItemToNetwork);
+						}
+					});
+				}
+			}
         }
     }
 
@@ -200,7 +198,7 @@ public class TileEntityExporter extends TileEntityNetworkDevice
     public int slot = -1;
     public boolean isStocking = true;
     public boolean enabled = true;
-    public HashMap<Direction, TileEntity> connectedTiles = new HashMap<>();
+    public TileEntity connectedTile;
 
     @Override
     public void buttonClicked(int id, int button, int channel) {

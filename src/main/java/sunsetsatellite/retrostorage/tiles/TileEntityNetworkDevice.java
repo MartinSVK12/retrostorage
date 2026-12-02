@@ -15,8 +15,8 @@ import sunsetsatellite.catalyst.core.util.network.NetworkType;
 import sunsetsatellite.catalyst.core.util.vector.Vec3i;
 import sunsetsatellite.retrostorage.api.INetworkController;
 
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public abstract class TileEntityNetworkDevice extends TileEntity implements NetworkComponentTile, ITileEntityInit {
 
@@ -70,20 +70,15 @@ public abstract class TileEntityNetworkDevice extends TileEntity implements Netw
         return null;
     }
 
-    public HashMap<Direction, TileEntity> getConnectedTileEntity(ArrayList<Class<?>> allowedTileList) {
-        HashMap<Direction, TileEntity> sides = new HashMap<>();
-        for (Direction dir : Direction.values()) {
-            TileEntity tile = dir.getTileEntity(worldObj, this);
-            if (tile != null) {
-                if (allowedTileList.stream().anyMatch((T) -> T.isAssignableFrom(tile.getClass()))) {
-                    sides.put(dir, tile);
-                }
-            }
-        }
-        return sides;
+    public <T extends TileEntity> T getConnectedTileEntity(List<Class<?>> allowedTileList) {
+        TileEntity tile = Direction.getDirectionFromSide(getBlockMeta()).getTileEntity(worldObj, this);
+		if (tile != null && allowedTileList.stream().anyMatch((T) -> T.isAssignableFrom(tile.getClass()))) {
+			return (T) tile;
+		}
+        return null;
     }
 
-    public <T> T getConnectedTileEntity(Class<T> allowedTile) {
+    public <T extends TileEntity> T getConnectedTileEntity(Class<T> allowedTile) {
 
         for (Direction dir : Direction.values()) {
             TileEntity tile = dir.getTileEntity(worldObj, this);

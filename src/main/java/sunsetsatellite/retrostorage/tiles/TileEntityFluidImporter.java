@@ -135,7 +135,7 @@ public class TileEntityFluidImporter extends TileEntityNetworkDevice implements 
         workTimer.tick();
         ArrayList<Class<?>> tiles = new ArrayList<>();
         tiles.add(IFluidInventory.class);
-        connectedTiles = getConnectedTileEntity(tiles);
+        connectedTile = getConnectedTileEntity(tiles);
     }
 
     public boolean matchesFilter(FluidStack stack){
@@ -146,51 +146,50 @@ public class TileEntityFluidImporter extends TileEntityNetworkDevice implements 
     public void work(){
         INetworkController controller = getController();
         if(controller != null && enabled){
-            for (TileEntity tile : connectedTiles.values()) {
-                if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
-                    IFluidInventory inv = (IFluidInventory) tile;
-					if(slot >= inv.getFluidInventorySize()) continue;
-                    if(slot == -1){
-                        here:
-                        for (int i = 0; i < inv.getFluidInventorySize(); i++) {
-                            FluidStack stack = inv.getFluidInSlot(i);
-                            if(matchesFilter(stack)){
-                                for (CraftingTask task : controller.getCurrentTasks()) {
-                                    FluidStack leftovers = task.insertFromProcess(stack);
-                                    if(leftovers == stack) continue;
-                                    inv.setFluidInSlot(i, leftovers);
-                                    break here;
-                                }
-                                FluidStack leftovers = controller.addFluidToNetwork(stack);
-                                inv.setFluidInSlot(i, leftovers);
-                                break;
-                            }
-                        }
-                    } else {
-                        if (slot >= inv.getFluidInventorySize()) {
-                            return;
-                        }
-                        FluidStack stack = inv.getFluidInSlot(slot);
-                        if(matchesFilter(stack)){
-                            for (CraftingTask currentTask : controller.getCurrentTasks()) {
-                                FluidStack leftovers = currentTask.insertFromProcess(stack);
-                                if(leftovers == stack) continue;
-                                inv.setFluidInSlot(slot, leftovers);
-                                return;
-                            }
-                            FluidStack leftovers = controller.addFluidToNetwork(stack);
-                            inv.setFluidInSlot(slot, leftovers);
-                        }
-                    }
-                }
-            }
+			TileEntity tile = connectedTile;
+			if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
+				IFluidInventory inv = (IFluidInventory) tile;
+				if(slot >= inv.getFluidInventorySize()) return;
+				if(slot == -1){
+					here:
+					for (int i = 0; i < inv.getFluidInventorySize(); i++) {
+						FluidStack stack = inv.getFluidInSlot(i);
+						if(matchesFilter(stack)){
+							for (CraftingTask task : controller.getCurrentTasks()) {
+								FluidStack leftovers = task.insertFromProcess(stack);
+								if(leftovers == stack) continue;
+								inv.setFluidInSlot(i, leftovers);
+								break here;
+							}
+							FluidStack leftovers = controller.addFluidToNetwork(stack);
+							inv.setFluidInSlot(i, leftovers);
+							break;
+						}
+					}
+				} else {
+					if (slot >= inv.getFluidInventorySize()) {
+						return;
+					}
+					FluidStack stack = inv.getFluidInSlot(slot);
+					if(matchesFilter(stack)){
+						for (CraftingTask currentTask : controller.getCurrentTasks()) {
+							FluidStack leftovers = currentTask.insertFromProcess(stack);
+							if(leftovers == stack) continue;
+							inv.setFluidInSlot(slot, leftovers);
+							return;
+						}
+						FluidStack leftovers = controller.addFluidToNetwork(stack);
+						inv.setFluidInSlot(slot, leftovers);
+					}
+				}
+			}
         }
     }
 
     public int slot = -1;
     public boolean isWhitelist = true;
     public boolean enabled = true;
-    public HashMap<Direction, TileEntity> connectedTiles = new HashMap<>();
+    public TileEntity connectedTile;
     public TickTimer workTimer;
 
     public TileEntityFluidImporter(){

@@ -3,6 +3,7 @@ package sunsetsatellite.retrostorage.blocks;
 
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.BlockLogicRotatable;
+import net.minecraft.core.block.BlockLogicVeryRotatable;
 import net.minecraft.core.block.material.Material;
 import net.minecraft.core.block.material.Materials;
 import net.minecraft.core.entity.EntityItem;
@@ -19,7 +20,7 @@ import sunsetsatellite.retrostorage.RetroStorage;
 import sunsetsatellite.retrostorage.tiles.TileEntityProcessProgrammer;
 import sunsetsatellite.retrostorage.tiles.TileEntityRecipeEncoder;
 
-public class BlockLogicProcessProgrammer extends BlockLogicRotatable {
+public class BlockLogicProcessProgrammer extends BlockLogicVeryRotatable {
 
     public BlockLogicProcessProgrammer(Block<?> block) {
         super(block, Materials.STONE);

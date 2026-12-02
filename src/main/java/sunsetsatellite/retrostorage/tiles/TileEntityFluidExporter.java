@@ -140,7 +140,7 @@ public class TileEntityFluidExporter extends TileEntityNetworkDevice implements 
         workTimer.tick();
         ArrayList<Class<?>> tiles = new ArrayList<>();
         tiles.add(IFluidInventory.class);
-        connectedTiles = getConnectedTileEntity(tiles);
+        connectedTile = getConnectedTileEntity(tiles);
 
 
     }
@@ -148,38 +148,36 @@ public class TileEntityFluidExporter extends TileEntityNetworkDevice implements 
     public void work(){
         INetworkController controller = getController();
         if(controller != null && enabled){
-            for (TileEntity tile : connectedTiles.values()) {
-                if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
-                    FluidInventoryWrapper wrapper = new FluidInventoryWrapper((IFluidInventory) tile);
-					if(slot >= wrapper.connected.getFluidInventorySize()) continue;
-                    if(slot == -1){
-                        Arrays.stream(filter.fluidContents).filter(Objects::nonNull).forEach((S)->{
-                            Optional<FluidStack> stack = Optional.ofNullable(controller.removeFluidFromNetwork(S.fluid.getFirstId(), transferSpeed));
-                            AtomicReference<Optional<FluidStack>> leftovers = new AtomicReference<>(Optional.empty());
-                            stack.ifPresent(S2 -> leftovers.set(Optional.ofNullable(wrapper.add(S2))));
-                            leftovers.get().ifPresent(controller::addFluidToNetwork);
-                        });
-                    } else {
-                        FluidStack invStack = wrapper.get(slot);
-                        if(invStack == null){
-                            Arrays.stream(filter.fluidContents).filter(Objects::nonNull).findAny().ifPresent((S)->{
-                                Optional<FluidStack> stack = Optional.ofNullable(controller.removeFluidFromNetwork(S.fluid.getFirstId(), transferSpeed));
-                                AtomicReference<Optional<FluidStack>> leftovers = new AtomicReference<>(Optional.empty());
-                                stack.ifPresent(S2 -> leftovers.set(Optional.ofNullable(wrapper.add(slot,S2))));
-                                leftovers.get().ifPresent(controller::addFluidToNetwork);
-                            });
-                        }
-                    }
-                }
-
-            }
+			TileEntity tile = connectedTile;
+			if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
+				FluidInventoryWrapper wrapper = new FluidInventoryWrapper((IFluidInventory) tile);
+				if(slot >= wrapper.connected.getFluidInventorySize()) return;
+				if(slot == -1){
+					Arrays.stream(filter.fluidContents).filter(Objects::nonNull).forEach((S)->{
+						Optional<FluidStack> stack = Optional.ofNullable(controller.removeFluidFromNetwork(S.fluid.getFirstId(), transferSpeed));
+						AtomicReference<Optional<FluidStack>> leftovers = new AtomicReference<>(Optional.empty());
+						stack.ifPresent(S2 -> leftovers.set(Optional.ofNullable(wrapper.add(S2))));
+						leftovers.get().ifPresent(controller::addFluidToNetwork);
+					});
+				} else {
+					FluidStack invStack = wrapper.get(slot);
+					if(invStack == null){
+						Arrays.stream(filter.fluidContents).filter(Objects::nonNull).findAny().ifPresent((S)->{
+							Optional<FluidStack> stack = Optional.ofNullable(controller.removeFluidFromNetwork(S.fluid.getFirstId(), transferSpeed));
+							AtomicReference<Optional<FluidStack>> leftovers = new AtomicReference<>(Optional.empty());
+							stack.ifPresent(S2 -> leftovers.set(Optional.ofNullable(wrapper.add(slot,S2))));
+							leftovers.get().ifPresent(controller::addFluidToNetwork);
+						});
+					}
+				}
+			}
         }
     }
 
     public int slot = -1;
     public boolean isWhitelist = true;
     public boolean enabled = true;
-    public HashMap<Direction, TileEntity> connectedTiles = new HashMap<>();
+    public TileEntity connectedTile;
     public TickTimer workTimer;
 
     public TileEntityFluidExporter(){

@@ -2,6 +2,7 @@ package sunsetsatellite.retrostorage.blocks;
 
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.BlockLogicRotatable;
+import net.minecraft.core.block.BlockLogicVeryRotatable;
 import net.minecraft.core.block.entity.TileEntity;
 import net.minecraft.core.block.material.Material;
 import net.minecraft.core.block.material.Materials;
@@ -19,7 +20,7 @@ import sunsetsatellite.retrostorage.tiles.TileEntityAdvInterface;
 
 import java.util.function.Supplier;
 
-public abstract class BlockLogicNetworkDevice extends BlockLogicRotatable implements NetworkComponent {
+public abstract class BlockLogicNetworkDevice extends BlockLogicVeryRotatable implements NetworkComponent {
 
     public final String guiId;
 

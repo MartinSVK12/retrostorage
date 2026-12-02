@@ -201,6 +201,7 @@ public class TileEntityDiscDrive extends TileEntityNetworkDevice
 
     @Override
     public ItemStack add(ItemStack stack) {
+		if(network == null || getController() == null || !getController().isActive()) return stack;
         ArrayList<ItemStack> list = new ArrayList<>(getStacks());
         if (stack == null || !DiscManipulator.canSaveAllToDiscs(discsUsed,list)) {
             return stack;

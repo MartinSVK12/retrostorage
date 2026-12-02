@@ -29,7 +29,6 @@ public class TileEntityAdvInterface extends TileEntityNetworkDevice
         implements Container, IProcessor {
 
     private ItemStack[] contents;
-    public HashMap<Direction, TileEntity> connectedTiles = new HashMap<>();
 	public Set<Vec3i> subintPositions = new HashSet<>();
 	public HashMap<Integer, IProcessor> subinterfaces = new HashMap<>();
     public Container workingTile;
@@ -159,10 +158,6 @@ public class TileEntityAdvInterface extends TileEntityNetworkDevice
 					}
 				});
 			}
-            ArrayList<Class<?>> tiles = new ArrayList<>();
-            tiles.add(Container.class);
-            tiles.add(IFluidInventory.class);
-            connectedTiles = getConnectedTileEntity(tiles);
             TileEntity tileEntity = Direction.getDirectionFromSide(getBlockMeta()).getTileEntity(worldObj, this);
             if (tileEntity instanceof Container && !(tileEntity instanceof TileEntityAdvInterface)) {
                 workingTile = (Container) tileEntity;

@@ -192,24 +192,28 @@ public class ReSBlocks extends DataInitializer {
                 (block) -> new BlockLogicRedstoneEmitter(block, TileEntityRedstoneEmitter::new, "redstone_emitter"),
                 new MachineTextures(false)
                         .withDefaultTexture("redstone_emitter_off")
+						.withDefaultNorthTexture("redstone_emitter_off_front")
         );
 
         fluidRedstoneEmitter = customBlock(defaultBuilder(), "fluidRedstoneEmitter", "fluid_redstone_emitter", "fluidRedstoneEmitter", 2,
                 (block) -> new BlockLogicFluidRedstoneEmitter(block, TileEntityFluidRedstoneEmitter::new, "fluid_redstone_emitter"),
                 new MachineTextures(false)
                         .withDefaultTexture("fluid_redstone_emitter_off")
+						.withDefaultNorthTexture("fluid_redstone_emitter_off_front")
         );
 
         storageBus = customBlock(defaultBuilder(), "storageBus", "storage_bus", "storageBus", 2,
                 (block) -> new BlockLogicStorageBus(block, TileEntityStorageBus::new, "storage_bus"),
                 new MachineTextures(false)
                         .withDefaultSideTextures("external_storage_bus")
+						.withDefaultNorthTexture("external_storage_bus_front")
         );
 
         fluidStorageBus = customBlock(defaultBuilder(), "fluidStorageBus", "fluid_storage_bus", "fluidStorageBus", 2,
                 (block) -> new BlockLogicFluidStorageBus(block, TileEntityFluidStorageBus::new, "fluid_storage_bus"),
                 new MachineTextures(false)
                         .withDefaultSideTextures("external_fluid_storage_bus")
+						.withDefaultNorthTexture("external_fluid_storage_bus_front")
         );
 
         wirelessLink = customBlock(defaultBuilder(), "wirelessLink", "wireless_link", "wirelessLink", 2,

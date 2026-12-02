@@ -38,9 +38,11 @@ public class BlockModelMachine extends BlockModelStandard<BlockLogic> {
 	public @Nullable IconCoordinate getBlockTexture(@NotNull WorldSource world, @NotNull TilePosc tilePos, @NotNull Side side) {
 		HashMap<Side, String> usingTextures = textures.defaultTextures;
 
+		int[] orientationLookUp = new int[]{2, 3, 1, 0, 4, 5, 3, 2, 1, 0, 5, 4, 0, 1, 2, 3, 5, 4, 0, 1, 3, 2, 4, 5, 0, 1, 4, 5, 2, 3, 0, 1, 5, 4, 3, 2};
+
 		int data = world.getBlockData(tilePos);
-		int index = Sides.orientationLookUpHorizontal[6 * Math.min(data, 5) + side.id];
-		if (index >= Sides.orientationLookUpHorizontal.length) return BLOCK_TEXTURE_UNASSIGNED;
+		int index = orientationLookUp[6 * Math.min(data, 5) + side.id];
+		if (index >= orientationLookUp.length) return BLOCK_TEXTURE_UNASSIGNED;
 
 		Side id = Side.fromId(index);
 
@@ -49,8 +51,11 @@ public class BlockModelMachine extends BlockModelStandard<BlockLogic> {
 
 	@Override
 	public @Nullable IconCoordinate getBlockTextureFromSideAndMetadata(@NotNull Side side, int data) {
-		int index = Sides.orientationLookUpHorizontal[6 * 2 + side.id];
-		if (index >= Sides.orientationLookUpHorizontal.length) return BLOCK_TEXTURE_UNASSIGNED;
+
+		int[] orientationLookUp = new int[]{2, 3, 1, 0, 4, 5, 3, 2, 1, 0, 5, 4, 0, 1, 2, 3, 5, 4, 0, 1, 3, 2, 4, 5, 0, 1, 4, 5, 2, 3, 0, 1, 5, 4, 3, 2};
+
+		int index = orientationLookUp[6 * 2 + side.id];
+		if (index >= orientationLookUp.length) return BLOCK_TEXTURE_UNASSIGNED;
 
 		Side id = Side.fromId(index);
 

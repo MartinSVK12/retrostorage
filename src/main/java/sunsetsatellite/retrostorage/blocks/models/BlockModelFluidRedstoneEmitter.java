@@ -19,6 +19,9 @@ public class BlockModelFluidRedstoneEmitter extends BlockModelStandard<BlockLogi
     public IconCoordinate emitterInactive = TextureRegistry.getTexture("retrostorage:block/fluid_redstone_emitter_off");
     public IconCoordinate emitterActive = TextureRegistry.getTexture("retrostorage:block/fluid_redstone_emitter_on");
 
+    public IconCoordinate emitterInactiveFront = TextureRegistry.getTexture("retrostorage:block/fluid_redstone_emitter_off_front");
+    public IconCoordinate emitterActiveFront = TextureRegistry.getTexture("retrostorage:block/fluid_redstone_emitter_on_front");
+
     public BlockModelFluidRedstoneEmitter(Block block) {
         super(block);
     }
@@ -27,13 +30,15 @@ public class BlockModelFluidRedstoneEmitter extends BlockModelStandard<BlockLogi
 	public @Nullable IconCoordinate getBlockTexture(@NotNull WorldSource source, @NotNull TilePosc tilePos, @NotNull Side side) {
 		TileEntityFluidRedstoneEmitter tile = (TileEntityFluidRedstoneEmitter) source.getTileEntity(tilePos);
 		if (tile != null && tile.isActive) {
+			if(side.id == tile.getBlockMeta()) return emitterActiveFront;
 			return emitterActive;
-		}
+		} else if(tile != null && side.id == tile.getBlockMeta()) return emitterInactiveFront;
 		return emitterInactive;
 	}
 
     @Override
     public IconCoordinate getBlockTextureFromSideAndMetadata(Side side, int data) {
+		if(side.id == data) return emitterActiveFront;
         return emitterActive;
     }
 }

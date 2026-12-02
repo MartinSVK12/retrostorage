@@ -5,6 +5,7 @@ import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.player.inventory.container.Container;
 import net.minecraft.core.world.World;
 import org.jetbrains.annotations.UnmodifiableView;
+import sunsetsatellite.catalyst.Catalyst;
 import sunsetsatellite.catalyst.core.util.IScreenActionListener;
 import sunsetsatellite.catalyst.core.util.io.IItemStackList;
 import sunsetsatellite.catalyst.core.util.io.InventoryWrapper;
@@ -22,7 +23,7 @@ public class TileEntityStorageBus extends TileEntityNetworkDevice implements INe
     @Override
     public void tick() {
         super.tick();
-        wrapper.connected = getConnectedTileEntity(Container.class);
+        wrapper.connected = getConnectedTileEntity(Catalyst.listOf(Container.class));
     }
 
     @Override

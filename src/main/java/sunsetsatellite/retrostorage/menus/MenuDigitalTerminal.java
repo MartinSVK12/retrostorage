@@ -73,7 +73,7 @@ public class MenuDigitalTerminal extends MenuAbstract {
     public void handleTerminalInteraction(String searchQuery, int slotId, int vSlotId, int page, int mouseButton, boolean shift) {
         broadcastChanges();
         INetworkController controller = tile.getController();
-        if(controller != null){
+        if(controller != null && controller.isActive()){
             Slot invSlot = null;
             if(slotId > -1 && slotId < slots.size()){
                 invSlot = slots.get(slotId);

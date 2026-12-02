@@ -156,7 +156,7 @@ public class TileEntityImporter extends TileEntityNetworkDevice
         workTimer.tick();
         ArrayList<Class<?>> tiles = new ArrayList<>();
         tiles.add(Container.class);
-        connectedTiles = getConnectedTileEntity(tiles);
+        connectedTile = getConnectedTileEntity(tiles);
     }
 
     public boolean matchesFilter(ItemStack stack){
@@ -167,44 +167,43 @@ public class TileEntityImporter extends TileEntityNetworkDevice
     public void work() {
         INetworkController controller = getController();
         if(controller != null && enabled){
-            for (TileEntity tile : connectedTiles.values()) {
-                if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
-                    Container inv = (Container) tile;
-					if(slot >= inv.getContainerSize()) continue;
-                    if(slot == -1){
-                        here:
-                        for (int i = 0; i < inv.getContainerSize(); i++) {
-                            ItemStack stack = inv.getItem(i);
-                            if(matchesFilter(stack)){
-                                for (CraftingTask currentTask : controller.getCurrentTasks()) {
-                                    ItemStack leftovers = currentTask.insertFromProcess(stack);
-                                    if(leftovers == stack) continue;
-                                    inv.setItem(i, leftovers);
-                                    //break here;
-                                }
-                                ItemStack leftovers = controller.addItemToNetwork(stack);
-                                inv.setItem(i, leftovers);
-                                //break;
-                            }
-                        }
-                    } else {
-                        if (slot >= inv.getContainerSize()) {
-                            return;
-                        }
-                        ItemStack stack = inv.getItem(slot);
-                        if(matchesFilter(stack)){
-                            for (CraftingTask currentTask : controller.getCurrentTasks()) {
-                                ItemStack leftovers = currentTask.insertFromProcess(stack);
-                                if(leftovers == stack) continue;
-                                inv.setItem(slot, leftovers);
-                                return;
-                            }
-                            ItemStack leftovers = controller.addItemToNetwork(stack);
-                            inv.setItem(slot, leftovers);
-                        }
-                    }
-                }
-            }
+			TileEntity tile = connectedTile;
+			if (tile != null && !(tile instanceof TileEntityNetworkDevice)) {
+				Container inv = (Container) tile;
+				if(slot >= inv.getContainerSize()) return;
+				if(slot == -1){
+					here:
+					for (int i = 0; i < inv.getContainerSize(); i++) {
+						ItemStack stack = inv.getItem(i);
+						if(matchesFilter(stack)){
+							for (CraftingTask currentTask : controller.getCurrentTasks()) {
+								ItemStack leftovers = currentTask.insertFromProcess(stack);
+								if(leftovers == stack) continue;
+								inv.setItem(i, leftovers);
+								//break here;
+							}
+							ItemStack leftovers = controller.addItemToNetwork(stack);
+							inv.setItem(i, leftovers);
+							//break;
+						}
+					}
+				} else {
+					if (slot >= inv.getContainerSize()) {
+						return;
+					}
+					ItemStack stack = inv.getItem(slot);
+					if(matchesFilter(stack)){
+						for (CraftingTask currentTask : controller.getCurrentTasks()) {
+							ItemStack leftovers = currentTask.insertFromProcess(stack);
+							if(leftovers == stack) continue;
+							inv.setItem(slot, leftovers);
+							return;
+						}
+						ItemStack leftovers = controller.addItemToNetwork(stack);
+						inv.setItem(slot, leftovers);
+					}
+				}
+			}
         }
     }
 
@@ -213,7 +212,7 @@ public class TileEntityImporter extends TileEntityNetworkDevice
     public int slot = -1;
     public boolean isWhitelist = true;
     public boolean enabled = true;
-    public HashMap<Direction, TileEntity> connectedTiles = new HashMap<>();
+    public TileEntity connectedTile;
 
     @Override
     public void buttonClicked(int id, int button, int channel) {

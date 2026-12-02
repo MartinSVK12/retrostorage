@@ -1,6 +1,7 @@
 package sunsetsatellite.retrostorage.tiles;
 
 import org.jetbrains.annotations.UnmodifiableView;
+import sunsetsatellite.catalyst.Catalyst;
 import sunsetsatellite.catalyst.core.util.IScreenActionListener;
 import sunsetsatellite.catalyst.fluids.api.IFluidInventory;
 import sunsetsatellite.catalyst.fluids.util.Fluid;
@@ -22,7 +23,7 @@ public class TileEntityFluidStorageBus extends TileEntityNetworkDevice implement
     @Override
     public void tick() {
         super.tick();
-        wrapper.connected = getConnectedTileEntity(IFluidInventory.class);
+        wrapper.connected = getConnectedTileEntity(Catalyst.listOf(IFluidInventory.class));
     }
 
     @Override
