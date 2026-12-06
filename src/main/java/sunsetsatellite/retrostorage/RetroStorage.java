@@ -489,7 +489,7 @@ public class RetroStorage implements ModInitializer {
 			.addInput('7', Blocks.OBSIDIAN)
 			.addInput('8', advMachineCasing)
 			.addInput('9', Blocks.OBSIDIAN)
-			.create("adv_interface", new ItemStack(subinterface, 1));
+			.create("subinterface", new ItemStack(subinterface, 1));
 
 /*RecipeBuilder.Shaped(MOD_ID, "123", "456", "789")
         .addInput('2', chipWireless)

@@ -1,2 +1,1 @@
-- Machines actually only interact with their front side now.
-- Machines can now be placed facing upwards/downwards.
+- Fixed subinterface recipe id.
