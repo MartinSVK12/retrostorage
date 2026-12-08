@@ -2,13 +2,20 @@ package sunsetsatellite.retrostorage.tiles;
 
 import com.mojang.nbt.tags.CompoundTag;
 import com.mojang.nbt.tags.ListTag;
+import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.player.inventory.container.Container;
+import net.minecraft.core.world.ICarriable;
+import net.minecraft.core.world.ICarrySource;
+import net.minecraft.core.world.World;
+import net.minecraft.core.world.pos.TilePosc;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 import sunsetsatellite.catalyst.energy.simple.impl.TileEntityEnergyDevice;
 
-public class TileEntityEnergyAcceptor extends TileEntityEnergyDevice implements Container {
+public class TileEntityEnergyAcceptor extends TileEntityEnergyDevice implements Container, ICarrySource {
 
     public ItemStack[] contents;
 
@@ -139,4 +146,9 @@ public class TileEntityEnergyAcceptor extends TileEntityEnergyDevice implements 
     public void sort() {
 
     }
+
+	@Override
+	public @NotNull ICarriable pickup(@NotNull World world, @NotNull Entity entity, @NotNull TilePosc tilePosc) {
+		return super.pickup(world, entity, tilePosc);
+	}
 }

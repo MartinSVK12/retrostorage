@@ -4,8 +4,14 @@ package sunsetsatellite.retrostorage.tiles;
 import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.entity.TileEntity;
+import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.player.Player;
+import net.minecraft.core.world.ICarriable;
+import net.minecraft.core.world.ICarrySource;
+import net.minecraft.core.world.World;
+import net.minecraft.core.world.pos.TilePosc;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import sunsetsatellite.catalyst.core.util.Direction;
 import sunsetsatellite.catalyst.core.util.mixin.interfaces.ITileEntityInit;
 import sunsetsatellite.catalyst.core.util.network.Network;
@@ -18,7 +24,7 @@ import sunsetsatellite.retrostorage.api.INetworkController;
 import java.util.HashMap;
 import java.util.List;
 
-public abstract class TileEntityNetworkDevice extends TileEntity implements NetworkComponentTile, ITileEntityInit {
+public abstract class TileEntityNetworkDevice extends TileEntity implements NetworkComponentTile, ITileEntityInit, ICarrySource {
 
     public Network network;
 
@@ -112,5 +118,10 @@ public abstract class TileEntityNetworkDevice extends TileEntity implements Netw
 	@Override
 	public void readAdditionalData(@NotNull CompoundTag compoundTag) {
 
+	}
+
+	@Override
+	public @NotNull ICarriable pickup(@NotNull World world, @NotNull Entity entity, @NotNull TilePosc tilePosc) {
+		return super.pickup(world, entity, tilePosc);
 	}
 }
