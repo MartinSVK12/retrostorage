@@ -3,6 +3,7 @@ package sunsetsatellite.retrostorage.tiles;
 import com.mojang.nbt.tags.CompoundTag;
 import com.mojang.nbt.tags.IntTag;
 import com.mojang.nbt.tags.ListTag;
+import com.mojang.nbt.tags.Tag;
 import net.minecraft.core.entity.EntityItem;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
@@ -22,6 +23,7 @@ import sunsetsatellite.retrostorage.api.INetworkItemStorage;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 public class TileEntityDiscDrive extends TileEntityNetworkDevice
         implements Container, INetworkItemStorage, IScreenActionListener {
@@ -523,9 +525,24 @@ public class TileEntityDiscDrive extends TileEntityNetworkDevice
         for (int i = 0; i < list.size(); i++) {
             ItemStack content = list.get(i);
             if ((content.getMetadata() == meta || meta == -1) && content.itemID == id) {
-                if(content.getData().equals(data) || data == null) {
+                if(data == null) {
                     return i;
-                }
+                } else {
+					Map<String, Tag<?>> otherEntries = content.getData().getValue();
+					boolean failed = false;
+					for (Map.Entry<String, Tag<?>> entry : data.getValue().entrySet()) {
+						if(!otherEntries.containsKey(entry.getKey())){
+							failed = true;
+							break;
+						} else {
+							if(!otherEntries.get(entry.getKey()).equals(entry.getValue())){
+								failed = true;
+								break;
+							}
+						}
+					}
+					if(!failed) return i;
+				}
             }
         }
         return -1;
