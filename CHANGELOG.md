@@ -1,1 +1,5 @@
 - Fixed subinterface recipe id.
+- Machines are now carriable.
+- Recipe disc descriptions no longer vanish if "show descriptions" is set to "always".
+- Assemblers can now handle items that don't get consumed when crafting.
+- Removed TMB dependency.
