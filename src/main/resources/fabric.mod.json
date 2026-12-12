@@ -31,9 +31,6 @@
     "server": [
       "sunsetsatellite.retrostorage.RetroStorageServer"
     ],
-    "gatherTMBPlugins": [
-      "sunsetsatellite.retrostorage.api.impl.tmb.TMBReSPlugin"
-    ],
 		"emi": [
 			"sunsetsatellite.retrostorage.api.impl.bemi.bEMIReSPlugin"
 		]
@@ -52,6 +49,6 @@
 	},
 	"suggests": {
 		"btwaila": "*",
-		"tmb": "*"
+		"emi": "*"
 	}
 }

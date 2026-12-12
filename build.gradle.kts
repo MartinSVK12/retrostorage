@@ -156,7 +156,7 @@ dependencies {
 	implementation(project(":catalyst-multipart"))
 	implementation(project(":catalyst-effects"))
 	implementation(project(":catalyst-screens"))
-	implementation(project(":tmb"))
+	//implementation(project(":tmb"))
 	implementation(project(":btwaila"))
 	implementation(project(":bemi"))
 }
@@ -301,7 +301,7 @@ if (modrinthToken.isPresent) {
 		dependencies { // A special DSL for creating dependencies
 			required.version("halplibe", libs.versions.halplibe.get())
 			required.version("catalyst", catalystVersion)
-			optional.project("tmb")
+			optional.project("bemi")
 			optional.project("btwaila")
 		}
 	}
