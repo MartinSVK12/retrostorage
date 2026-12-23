@@ -31,13 +31,13 @@ public class TileEntitySubinterface extends TileEntityNetworkDevice implements I
 	@Override
 	public void writeAdditionalData(@NotNull CompoundTag compoundTag) {
 		super.writeAdditionalData(compoundTag);
-		compoundTag.putInt("id",id);
+		compoundTag.putInt("SubintID",id);
 	}
 
 	@Override
 	public void readAdditionalData(@NotNull CompoundTag compoundTag) {
 		super.readAdditionalData(compoundTag);
-		id = compoundTag.getInteger("id");
+		id = compoundTag.getInteger("SubintID");
 	}
 
 	@Override
