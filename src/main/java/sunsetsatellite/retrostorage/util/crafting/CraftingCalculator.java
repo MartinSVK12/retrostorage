@@ -53,6 +53,9 @@ public class CraftingCalculator {
         FluidStackList fluidSource = new FluidStackList(network.getAllFluids());
 
         int qtyPerCraft = qtyPerCraft(requested,recipe);
+        if (qtyPerCraft <= 0) {
+            return new CalculationResult(CalculationResultType.NO_RECIPE);
+        }
         int qty = ((quantity - 1) / qtyPerCraft) + 1;
 
         try {

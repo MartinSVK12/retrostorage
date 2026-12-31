@@ -5,6 +5,7 @@ import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.util.collection.Pair;
 import org.jetbrains.annotations.NotNull;
 import sunsetsatellite.retrostorage.menus.MenuRequestTerminal;
+import sunsetsatellite.retrostorage.util.VariantStack;
 import sunsetsatellite.retrostorage.util.crafting.NetworkCraftable;
 import turniplabs.halplibe.helper.network.NetworkMessage;
 import turniplabs.halplibe.helper.network.UniversalPacket;
@@ -38,7 +39,10 @@ public class PacketRequestTerminalContents implements NetworkMessage {
         for (int i = 0; i < amount; i++) {
             CompoundTag tag = packet.readCompoundTag();
             NetworkCraftable craftable = new NetworkCraftable(tag);
-            craftables.add(Pair.of(craftable.getOutput().get(0).forceGetItem(),craftable));
+            List<VariantStack> output = craftable.getOutput();
+            if (!output.isEmpty()) {
+                craftables.add(Pair.of(output.get(0).forceGetItem(), craftable));
+            }
         }
     }
 

@@ -75,7 +75,7 @@ public class TileEntityRedstoneEmitter extends TileEntityNetworkDevice implement
                 if (stack != null) {
                     if (stack.getItem() instanceof ItemRecipeDisc) {
                         RecipeEntryCrafting<?, ItemStack> recipe = RetroStorage.findRecipeFromNBT(stack.getData().getCompound("recipe"));
-                        if (recipe != null) {
+                        if (recipe != null && recipe.getOutput() != null) {
                             CraftingCalculator calc = new CraftingCalculator(getController(),1, new VariantStack(recipe.getOutput()), new NetworkCraftable(recipe), getController().getCraftables());
                             CalculationResult result = calc.calculate();
                             if (result.getType() == CalculationResultType.OK) {
