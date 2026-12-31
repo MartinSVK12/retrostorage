@@ -2,12 +2,17 @@ package sunsetsatellite.retrostorage.util.crafting;
 
 import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.core.data.registry.Registries;
+import net.minecraft.core.data.registry.recipe.RecipeBranch;
+import net.minecraft.core.data.registry.recipe.RecipeEntryBase;
 import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCrafting;
+import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingShaped;
+import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingShapeless;
 import net.minecraft.core.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import sunsetsatellite.retrostorage.util.VariantStack;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -47,22 +52,29 @@ public class NetworkCraftable {
     }
 
     public List<VariantStack> getOutput() {
-        switch (getType()) {
+        CraftableType type = getType();
+        if (type == null) {
+            return Collections.emptyList();
+        }
+        switch (type) {
             case RECIPE: {
                 if (recipe != null) {
-                    ArrayList<VariantStack> list = new ArrayList<>();
-                    list.add(new VariantStack(recipe.getOutput().copy()));
-                    return list;
+                    ItemStack output = recipe.getOutput();
+                    if (output != null) {
+                        ArrayList<VariantStack> list = new ArrayList<>();
+                        list.add(new VariantStack(output.copy()));
+                        return list;
+                    }
                 }
-                return null;
+                return Collections.emptyList();
             }
             case PROCESS:
                 if (process != null) {
                     return new ArrayList<>(process.getAllOutputs());
                 }
-                return null;
+                return Collections.emptyList();
             default:
-                return null;
+                return Collections.emptyList();
         }
     }
 
@@ -83,10 +95,19 @@ public class NetworkCraftable {
     }
     
     public void readFromNBT(CompoundTag tag) {
+        if (!tag.containsKey("Type")) {
+            return;
+        }
         CraftableType type = CraftableType.valueOf(tag.getString("Type"));
         switch (type){
             case RECIPE:
-                recipe = (RecipeEntryCrafting<?, ItemStack>) Registries.RECIPES.getRecipeFromKey(tag.getString("Recipe")).recipe;
+                try {
+                    RecipeBranch<RecipeEntryBase<?, ?, ?>> branch = Registries.RECIPES.getRecipeFromKey(tag.getString("Recipe"));
+                    if (branch != null && (branch.recipe instanceof RecipeEntryCraftingShaped || branch.recipe instanceof RecipeEntryCraftingShapeless)) {
+                        recipe = (RecipeEntryCrafting<?, ItemStack>) branch.recipe;
+                    }
+                } catch (IllegalArgumentException ignored) {
+                }
                 break;
             case PROCESS:
                 process = new CraftingProcess(tag.getCompound("Process"));
@@ -95,8 +116,12 @@ public class NetworkCraftable {
     }
     
     public void writeToNBT(CompoundTag tag) {
-        tag.putString("Type", getType().name());
-        switch (getType()){
+        CraftableType type = getType();
+        if (type == null) {
+            return;
+        }
+        tag.putString("Type", type.name());
+        switch (type){
             case RECIPE:
                 tag.putString("Recipe",recipe.toString());
                 break;
@@ -112,8 +137,9 @@ public class NetworkCraftable {
     public String toString() {
         if(recipe != null){
             return "Crafting: " + recipe;
-        } else {
+        } else if (process != null) {
             return "Process: " + process.name;
         }
+        return "Invalid craftable";
     }
 }

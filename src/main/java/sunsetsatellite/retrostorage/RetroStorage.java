@@ -665,11 +665,11 @@ public class RetroStorage implements ModInitializer {
         ArrayList<RecipeEntryCrafting<?, ?>> foundRecipes = new ArrayList<>();
         for (RecipeEntryCrafting<?, ?> recipe : Registries.RECIPES.getAllCraftingRecipes()) {
             if (recipe instanceof RecipeEntryCraftingShaped r) {
-				if (r.getOutput().isItemEqual(output)) {
+				if (r.getOutput() != null && r.getOutput().isItemEqual(output)) {
                     foundRecipes.add(recipe);
                 }
             } else if (recipe instanceof RecipeEntryCraftingShapeless r) {
-				if (r.getOutput().isItemEqual(output)) {
+				if (r.getOutput() != null && r.getOutput().isItemEqual(output)) {
                     foundRecipes.add(recipe);
                 }
             }
@@ -689,7 +689,7 @@ public class RetroStorage implements ModInitializer {
     public static ArrayList<RecipeEntryCrafting<?, ItemStack>> findRecipesByOutputUsingList(ItemStack output, ArrayList<RecipeEntryCrafting<?, ItemStack>> list) {
         ArrayList<RecipeEntryCrafting<?, ItemStack>> foundRecipes = new ArrayList<>();
         for (RecipeEntryCrafting<?, ItemStack> recipe : list) {
-            if (recipe.getOutput().isItemEqual(output)) {
+            if (recipe != null && recipe.getOutput() != null && recipe.getOutput().isItemEqual(output)) {
                 foundRecipes.add(recipe);
             }
         }
@@ -721,9 +721,11 @@ public class RetroStorage implements ModInitializer {
 
     public static RecipeEntryCrafting<?, ItemStack> findMatchingRecipe(ContainerCrafting inventorycrafting) {
         for (RecipeEntryCrafting<?, ?> recipe : Registries.RECIPES.getAllCraftingRecipes()) {
-            RecipeEntryCrafting<?, ItemStack> r = (RecipeEntryCrafting<?, ItemStack>) recipe;
-            if (recipe.matches(inventorycrafting)) {
-                return r;
+            if (recipe instanceof RecipeEntryCraftingShaped || recipe instanceof RecipeEntryCraftingShapeless) {
+                RecipeEntryCrafting<?, ItemStack> r = (RecipeEntryCrafting<?, ItemStack>) recipe;
+                if (r.getOutput() != null && r.matches(inventorycrafting)) {
+                    return r;
+                }
             }
         }
         return null;

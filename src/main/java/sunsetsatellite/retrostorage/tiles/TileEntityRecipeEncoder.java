@@ -199,6 +199,8 @@ public class TileEntityRecipeEncoder extends TileEntity
                         if (S == null) return null;
                         return S.resolve().get(0);
                     }).collect(Collectors.toList());
+                } else {
+                    return;
                 }
                 CompoundTag nbt = RetroStorage.itemsArrayToNBT(inputs);
                 recipeDisc.getData().putCompound("recipe", nbt);

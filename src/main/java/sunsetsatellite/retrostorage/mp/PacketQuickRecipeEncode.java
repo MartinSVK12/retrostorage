@@ -5,6 +5,8 @@ import net.minecraft.core.data.registry.Registries;
 import net.minecraft.core.data.registry.recipe.RecipeBranch;
 import net.minecraft.core.data.registry.recipe.RecipeEntryBase;
 import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCrafting;
+import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingShaped;
+import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingShapeless;
 import net.minecraft.core.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import sunsetsatellite.retrostorage.tiles.TileEntityRecipeEncoder;
@@ -49,8 +51,13 @@ public class PacketQuickRecipeEncode implements NetworkMessage {
             TileEntity te = context.player.world.getTileEntity(x, y, z);
             if (te instanceof TileEntityRecipeEncoder) {
                 TileEntityRecipeEncoder tile = (TileEntityRecipeEncoder) te;
-                RecipeBranch<RecipeEntryBase<?, ?, ?>> recipe = Registries.RECIPES.getRecipeFromKey(recipeId);
-                tile.encodeDisc((RecipeEntryCrafting<?, ItemStack>) recipe.recipe);
+                try {
+                    RecipeBranch<RecipeEntryBase<?, ?, ?>> recipe = Registries.RECIPES.getRecipeFromKey(recipeId);
+                    if (recipe != null && (recipe.recipe instanceof RecipeEntryCraftingShaped || recipe.recipe instanceof RecipeEntryCraftingShapeless)) {
+                        tile.encodeDisc((RecipeEntryCrafting<?, ItemStack>) recipe.recipe);
+                    }
+                } catch (IllegalArgumentException ignored) {
+                }
             }
         }
     }
